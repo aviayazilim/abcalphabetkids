@@ -33,6 +33,15 @@
       "description": "Бесплатная пропись буквы {letter}: обводим заглавную {letter} и строчную {lower}, слово «{word}» с картинкой{coloring}. Для детей 4–6 лет, подготовка к школе. PDF для печати, без регистрации.",
       "coloring": ", и раскраска",
       "keywords": "прописи для детей, пропись буквы {lower}, прописи распечатать, буквы для детей, подготовка к школе, учим буквы"
+    },
+    "pinColoring": {
+      "headline": "Буква {letter}",
+      "headline2": "раскраска",
+      "sub": "Бесплатно · PDF",
+      "board": "Раскраски буквы для детей",
+      "title": "Раскраска буква {letter} – {word} – бесплатно распечатать (PDF)",
+      "description": "Бесплатная раскраска с буквой {letter}: раскрасьте большую букву {letter} и картинку «{word}». Для детей 3–6 лет. Распечатайте PDF, без регистрации.",
+      "keywords": "раскраски буквы, раскраска буква {letter}, раскраски для малышей, алфавит раскраска, раскраски распечатать бесплатно"
     }
   },
   "de": {
@@ -70,6 +79,15 @@
       "description": "Kostenloses Arbeitsblatt zum Buchstaben {letter}: {letter} und {lower} nachspuren, das Wort „{word}“ mit Bild{coloring}. Für Kinder von 4 bis 6 Jahren, Vorschule und Kindergarten. PDF zum Ausdrucken, ohne Anmeldung.",
       "coloring": " und ein Ausmalbild",
       "keywords": "Buchstaben nachspuren, Arbeitsblatt Buchstabe {letter}, Vorschule Arbeitsblätter, Buchstaben lernen, Buchstaben schreiben lernen, ABC lernen, Kindergarten"
+    },
+    "pinColoring": {
+      "headline": "Buchstabe {letter}",
+      "headline2": "Ausmalbild",
+      "sub": "Kostenlos · PDF",
+      "board": "Buchstaben Ausmalbilder",
+      "title": "Buchstabe {letter} Ausmalbild – {word} – kostenlos ausdrucken (PDF)",
+      "description": "Kostenloses Ausmalbild zum Buchstaben {letter}: den großen Buchstaben {letter} und das Bild „{word}“ ausmalen. Für Kinder von 3 bis 6 Jahren, Kita und Vorschule. PDF zum Ausdrucken, ohne Anmeldung.",
+      "keywords": "Buchstaben Ausmalbilder, Ausmalbild Buchstabe {letter}, ABC Ausmalbilder, Vorschule Arbeitsblätter, Ausmalbilder kostenlos"
     }
   },
   "en": {
@@ -107,6 +125,15 @@
       "description": "Free letter {letter} tracing worksheet for preschool and kindergarten: trace uppercase {letter} and lowercase {lower}, the word “{word}” with a picture{coloring}. For kids ages 4–6. Printable PDF, no sign-up.",
       "coloring": ", plus a coloring page",
       "keywords": "letter tracing, letter {lower} worksheet, preschool printables, alphabet worksheets, kindergarten worksheets, handwriting practice, free printables"
+    },
+    "pinColoring": {
+      "headline": "Letter {letter}",
+      "headline2": "coloring page",
+      "sub": "Free printable · PDF",
+      "board": "Alphabet Coloring Pages",
+      "title": "Letter {letter} Coloring Page – {word} – Free Printable PDF for Preschool",
+      "description": "Free letter {letter} coloring page: color the big letter {letter} and the picture ({word}). For preschool and kindergarten, ages 3–6. Printable PDF, no sign-up.",
+      "keywords": "alphabet coloring pages, letter {lower} coloring page, preschool printables, free coloring pages, kindergarten activities"
     }
   },
   "tr": {
@@ -143,6 +170,15 @@
       "description": "{letter} harfi için ücretsiz çalışma sayfası: büyük {letter} ve küçük {lower} harfini noktalı çizgilerin üzerinden yaz, “{word}” kelimesini resimle öğren{coloring}. 4–6 yaş, okul öncesi. Yazdırılabilir PDF, üyelik gerekmez.",
       "coloring": "; boyama sayfası da var",
       "keywords": "harf yazma çalışması, {lower} harfi çalışma sayfası, okul öncesi etkinlik, ilk harfler, harf öğrenme, yazdırılabilir etkinlik"
+    },
+    "pinColoring": {
+      "headline": "{letter} Harfi",
+      "headline2": "boyama",
+      "sub": "Ücretsiz · PDF",
+      "board": "Harf boyama sayfaları",
+      "title": "{letter} harfi boyama sayfası – {word} – ücretsiz yazdır (PDF)",
+      "description": "{letter} harfi için ücretsiz boyama sayfası: büyük {letter} harfini ve «{word}» resmini boya. 3–6 yaş, okul öncesi. Yazdırılabilir PDF, kayıt gerekmez.",
+      "keywords": "harf boyama, {letter} harfi boyama, boyama sayfaları, okul öncesi etkinlik, alfabe boyama"
     }
   },
   "es": {
@@ -180,6 +216,15 @@
       "description": "Ficha gratis de la letra {letter}: repasa la {letter} mayúscula, la {lower} minúscula y la palabra «{word}» con dibujo{coloring}. Para niños de 4 a 6 años, infantil y preescolar. PDF para imprimir, sin registro.",
       "coloring": ", y un dibujo para colorear",
       "keywords": "letras para repasar, letra {lower} para repasar, fichas abecedario, fichas infantil, lectoescritura, preescolar, abecedario para niños"
+    },
+    "pinColoring": {
+      "headline": "Letra {letter}",
+      "headline2": "para colorear",
+      "sub": "Gratis · PDF",
+      "board": "Abecedario para colorear",
+      "title": "Letra {letter} para colorear – {word} – dibujo gratis para imprimir (PDF)",
+      "description": "Dibujo gratis de la letra {letter} para colorear: colorea la letra {letter} grande y el dibujo «{word}». Para niños de 3 a 6 años, infantil y preescolar. PDF para imprimir, sin registro.",
+      "keywords": "abecedario para colorear, letra {lower} para colorear, dibujos para colorear, fichas infantil, letras para colorear"
     }
   },
   "pt": {
@@ -216,6 +261,15 @@
       "description": "Atividade grátis da letra {letter}: cubra a letra {letter} maiúscula, a {lower} minúscula e a palavra “{word}” com desenho{coloring}. Para crianças de 4 a 6 anos, educação infantil. PDF para imprimir, sem cadastro.",
       "coloring": ", e um desenho para colorir",
       "keywords": "letra pontilhada, letra {lower} pontilhada, alfabeto pontilhado, atividades educação infantil, alfabetização, atividades para imprimir"
+    },
+    "pinColoring": {
+      "headline": "Letra {letter}",
+      "headline2": "para colorir",
+      "sub": "Grátis · PDF",
+      "board": "Alfabeto para colorir",
+      "title": "Letra {letter} para colorir – {word} – desenho grátis para imprimir (PDF)",
+      "description": "Desenho grátis da letra {letter} para colorir: pinte a letra {letter} grande e o desenho “{word}”. Para crianças de 3 a 6 anos, educação infantil. PDF para imprimir, sem cadastro.",
+      "keywords": "alfabeto para colorir, letra {lower} para colorir, desenhos para colorir, atividades educação infantil, letras para colorir"
     }
   },
   "pl": {
@@ -252,6 +306,15 @@
       "description": "Darmowa karta pracy z literą {letter}: pisz po śladzie wielką {letter} i małą {lower}, słowo „{word}” z obrazkiem{coloring}. Dla dzieci 4–6 lat, przedszkole. PDF do druku, bez rejestracji.",
       "coloring": ", oraz kolorowanka",
       "keywords": "karty pracy litery, litera {lower} po śladzie, nauka pisania, przedszkole karty pracy, alfabet dla dzieci, elementarz"
+    },
+    "pinColoring": {
+      "headline": "Litera {letter}",
+      "headline2": "kolorowanka",
+      "sub": "Za darmo · PDF",
+      "board": "Kolorowanki – litery",
+      "title": "Kolorowanka litera {letter} – {word} – za darmo do druku (PDF)",
+      "description": "Darmowa kolorowanka z literą {letter}: pokoloruj dużą literę {letter} i obrazek „{word}”. Dla dzieci 3–6 lat, przedszkole. PDF do druku, bez rejestracji.",
+      "keywords": "kolorowanki litery, kolorowanka litera {letter}, kolorowanki do druku, alfabet kolorowanka, karty pracy przedszkole"
     }
   },
   "fr": {
@@ -289,6 +352,15 @@
       "description": "Fiche gratuite de la lettre {letter} : tracer le {letter} majuscule, le {lower} minuscule et le mot « {word} » avec son image{coloring}. Pour les enfants de 4 à 6 ans, maternelle. PDF à imprimer, sans inscription.",
       "coloring": ", et un coloriage",
       "keywords": "fiche alphabet, lettre {lower} à tracer, graphisme maternelle, écriture maternelle, fiches maternelle, apprendre l'alphabet"
+    },
+    "pinColoring": {
+      "headline": "Lettre {letter}",
+      "headline2": "coloriage",
+      "sub": "Gratuit · PDF",
+      "board": "Coloriages alphabet",
+      "title": "Coloriage lettre {letter} – {word} – gratuit à imprimer (PDF)",
+      "description": "Coloriage gratuit de la lettre {letter} : colorie la grande lettre {letter} et le dessin « {word} ». Pour les enfants de 3 à 6 ans, maternelle. PDF à imprimer, sans inscription.",
+      "keywords": "coloriage alphabet, coloriage lettre {lower}, coloriage maternelle, lettres à colorier, coloriage à imprimer"
     }
   }
 }

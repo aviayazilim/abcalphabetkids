@@ -2,6 +2,7 @@
 // Images must already be live at /pins/<lang>/<slug>.jpg (built by `npm run pdf`).
 //
 //   node scripts/make-pins-csv.mjs --lang de --start 2026-10-08 --per-day 3 --hour 18 --out ~/Desktop/pinterest-de.csv
+//   add --kind coloring for the colouring-page pins (images from `npm run pdf -- --pins coloring`)
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -12,12 +13,16 @@ const { values: a } = parseArgs({
   options: {
     lang: { type: 'string' }, start: { type: 'string' }, 'per-day': { type: 'string', default: '3' },
     hour: { type: 'string', default: '18' }, out: { type: 'string' },
+    kind: { type: 'string', default: 'tracing' },
   },
 });
 const languages = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/languages.json'), 'utf8'));
 const L = languages[a.lang];
-if (!L?.pin) throw new Error(`no pin texts for ${a.lang} in data/languages.json`);
-const letters = JSON.parse(fs.readFileSync(path.join(ROOT, `data/letters/${a.lang}.json`), 'utf8'));
+const coloring = a.kind === 'coloring';
+const P = coloring ? L?.pinColoring : L?.pin;
+if (!P) throw new Error(`no ${a.kind} pin texts for ${a.lang} in data/languages.json`);
+const letters = JSON.parse(fs.readFileSync(path.join(ROOT, `data/letters/${a.lang}.json`), 'utf8'))
+  .filter((l) => !coloring || l.coloring);
 const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const csv = (v) => `"${String(v).replace(/"/g, '""')}"`;
 
@@ -33,18 +38,18 @@ const when = (i) => {
 
 const rows = letters.map((l, i) => {
   const vars = { letter: l.letter, lower: l.lower, word: l.word, coloring: l.coloring ? L.pin.coloring : '' };
-  const title = fill(L.pin.title, vars);
-  const description = fill(L.pin.description, vars);
+  const title = fill(P.title, vars);
+  const description = fill(P.description, vars);
   if (title.length > 100 || description.length > 500) throw new Error(`${l.letter}: title/description too long`);
   return [
     title,
-    `${SITE}/pins/${a.lang}/${l.slug}.jpg`,
-    L.pin.board,
+    `${SITE}/pins/${a.lang}/${coloring ? 'coloring-' : ''}${l.slug}.jpg`,
+    P.board,
     '',
     description,
-    `${SITE}/${a.lang}/${L.sections.tracing}/${l.slug}/`,
+    `${SITE}/${a.lang}/${L.sections[coloring ? 'coloring' : 'tracing']}/${l.slug}/`,
     when(i),
-    fill(L.pin.keywords, vars),
+    fill(P.keywords, vars),
   ].map(csv).join(',');
 });
 

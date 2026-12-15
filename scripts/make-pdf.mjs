@@ -4,6 +4,7 @@
 //
 //   npm run pdf                    all letters + whole alphabet, all languages
 //   npm run pdf -- --lang ru --only bukva-a
+//   npm run pdf -- --pins coloring     only the Pinterest images for colouring pages
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -13,7 +14,7 @@ import QRCode from 'qrcode';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const { values: args } = parseArgs({ options: { lang: { type: 'string' }, only: { type: 'string' } } });
+const { values: args } = parseArgs({ options: { lang: { type: 'string' }, only: { type: 'string' }, pins: { type: 'string' } } });
 const SITE = 'abcalphabetkids.com';
 const LANGUAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/languages.json'), 'utf8'));
 const LANGS = args.lang ? [args.lang] : Object.keys(LANGUAGES).filter((l) => LANGUAGES[l].enabled);
@@ -264,8 +265,7 @@ async function ogCard(l, lang, sheetPng, out) {
 }
 
 // Vertical 1000×1500 Pinterest image: headline, the sheet itself, the letter's character.
-async function pinCard(l, lang, sheetPng, out) {
-  const P = LANGUAGES[lang].pin;
+async function pinCard(l, lang, sheetPng, out, P = LANGUAGES[lang].pin) {
   const name = l.character ?? l.characterImage;
   const tintBg = '#' + [1, 3, 5].map((i) => Math.round(255 + (parseInt(l.color.slice(i, i + 2), 16) - 255) * 0.16).toString(16).padStart(2, '0')).join('');
   const ink = isLight(l.color) ? '#1f2330' : l.color;
@@ -312,6 +312,22 @@ for (const lang of LANGS) {
   const letters = read(`data/letters/${lang}.json`);
   const qrSvg = await QRCode.toString(`https://${SITE}/${lang}/${LANGUAGES[lang].sections.app}/?c=pdf`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1f2330', light: '#ffffff' } });
   const selected = args.only ? letters.filter((l) => l.slug === args.only) : letters;
+  if (args.pins === 'coloring') {
+    // Pinterest images for the colouring pages only; PDFs and previews are left as they are.
+    const P = LANGUAGES[lang].pinColoring;
+    if (!P || !LANGUAGES[lang].sections.coloring) continue;
+    for (const l of selected.filter((x) => x.coloring)) {
+      const tmp = path.join(ROOT, 'build-cache/sheet.html');
+      fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--pw:210mm;--ph:297mm}${CSS}</style></head><body>${coloringPage(l, lang, qrSvg)}</body></html>`);
+      await page.setViewportSize({ width: 794, height: 1123 });
+      await page.goto(pathToFileURL(tmp).href);
+      await page.evaluate(() => document.fonts.ready);
+      const shot = await page.locator('.page').first().screenshot();
+      await pinCard(l, lang, shot, path.join(ROOT, `public/pins/${lang}/coloring-${l.slug}.jpg`), P);
+      console.log(`${lang} ${l.letter} coloring pin`);
+    }
+    continue;
+  }
   const all = [];
   for (const l of selected) {
     const html = await sheetPages(l, lang, qrSvg);
@@ -325,7 +341,9 @@ for (const lang of LANGS) {
       const coloringHtml = coloringPage(l, lang, qrSvg);
       if (LANGUAGES[lang].paper.includes('letter')) await render(coloringHtml, 'letter', path.join(ROOT, `public/pdf/${lang}/coloring-${l.slug}-letter.pdf`));
       await render(coloringHtml, 'a4', path.join(ROOT, `public/pdf/${lang}/coloring-${l.slug}.pdf`));
-      await preview(path.join(ROOT, `public/img/coloring/${lang}/${l.slug}.webp`));
+      const coloringShot = await preview(path.join(ROOT, `public/img/coloring/${lang}/${l.slug}.webp`));
+      const PC = LANGUAGES[lang].pinColoring;
+      if (PC) await pinCard(l, lang, coloringShot, path.join(ROOT, `public/pins/${lang}/coloring-${l.slug}.jpg`), PC);
     }
     const kb = Math.round(fs.statSync(path.join(ROOT, `public/pdf/${lang}/${l.slug}.pdf`)).size / 1024);
     console.log(`${lang} ${l.letter} → ${kb} KB`);
@@ -337,7 +355,7 @@ for (const lang of LANGS) {
   }
 }
 // Site-wide OG card: the app's letter tiles, no text to translate.
-{
+if (!args.pins) {
   const tiles = [...read('data/letters/ru.json').slice(0, 4), ...read('data/letters/de.json').slice(0, 4)];
   const cells = await Promise.all(tiles.map(async (l) => {
     const name = l.character ?? l.characterImage;
